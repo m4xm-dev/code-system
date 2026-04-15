@@ -2,7 +2,7 @@
 
 import { ChevronDown, ChevronRight, ExternalLink, FolderOpen, Trash2 } from "lucide-react";
 import { PROJ } from "../types";
-import useProject from "./project-ctx/use-project";
+import { useProject } from "./project-ctx/project-provider";
 import confirmationToast from "../components/confirmation-toast";
 
 interface ProjectTypes {

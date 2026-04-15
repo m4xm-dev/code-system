@@ -44,7 +44,7 @@ const FilesComponent = ({ files, setNewTemplate }: { files: TEMP_FILE[], setNewT
 
     return (
         <div className="border border-[#1e2433] rounded-xl p-4 space-y-3 bg-[#0a0c10]/50">
-            <p className="text-sm font-medium text-gray-300">Agregar archivo</p>
+            <p className="text-sm font-medium text-gray-300">Add file</p>
 
             {currentFile && (
                 <>
@@ -58,7 +58,7 @@ const FilesComponent = ({ files, setNewTemplate }: { files: TEMP_FILE[], setNewT
                         <button onClick={nextFile} disabled={currentIndex === files.length - 1} className="p-2 bg-cyan-500/10 rounded-lg transition-all duration-150 hover:bg-cyan-800/10 hover:shadow-md hover:shadow-cyan-400 hover:translate-x-0.5">
                             <ChevronRightCircle className="w-5 h-5 text-cyan-400" />
                         </button>
-                        <span className="text-gray-300 flex-1">Archivo: <strong className="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-400">{currentFile.name}</strong> ({currentIndex + 1} / {files.length})</span>
+                        <span className="text-gray-300 flex-1">file: <strong className="px-1.5 py-0.5 bg-cyan-500/20 text-cyan-400">{currentFile.name}</strong> ({currentIndex + 1} / {files.length})</span>
 
                         <button
                             onClick={deleteFile}
@@ -72,20 +72,21 @@ const FilesComponent = ({ files, setNewTemplate }: { files: TEMP_FILE[], setNewT
                             type="text"
                             value={currentFile.name}
                             onChange={(e) => updateFileField('name', e.target.value)}
-                            placeholder="nombre-archivo.js"
+                            placeholder="filename"
                             className="px-4 py-2.5 bg-[#0a0c10] border border-[#1e2433] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 text-gray-100 placeholder-gray-600 transition-all"
                         />
                         <input
                             type="text"
                             value={currentFile.language}
                             onChange={(e) => updateFileField('language', e.target.value)}
-                            className="px-4 py-2.5 bg-[#0a0c10] border border-[#1e2433] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 text-gray-100 transition-all"
+                            placeholder="language"
+                            className="px-4 py-2.5 bg-[#0a0c10] border border-[#1e2433] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 text-gray-100 placeholder-gray-600 transition-all"
                         />
                     </div>
                     <textarea
                         value={currentFile.code}
                         onChange={(e) => updateFileField('code', e.target.value)}
-                        placeholder="// Tu codigo aqui..."
+                        placeholder="// code..."
                         rows={6}
                         className="w-full px-4 py-3 bg-[#0a0c10] border border-[#1e2433] rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 font-mono text-sm text-gray-100 placeholder-gray-600 transition-all"
                     />
@@ -95,7 +96,7 @@ const FilesComponent = ({ files, setNewTemplate }: { files: TEMP_FILE[], setNewT
                 onClick={addFile}
                 className="w-full px-4 py-2.5 border border-cyan-500/30 text-cyan-400 rounded-xl hover:bg-cyan-500/10 hover:border-cyan-500/50 transition-all"
             >
-                Agregar Archivo
+                add file
             </button>
         </div>
     )

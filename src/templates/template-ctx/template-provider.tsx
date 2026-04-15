@@ -1,11 +1,12 @@
 //* in-process
 
 import { ReactNode, useEffect, useState } from "react";
-import TemplateContext from "./template-context";
 import templateCtxType from "./template-context-type";
 import store from "../../utils/store";
 import { TEMP, TEMPS } from "../../types";
+import { createSmartContext } from "../../utils/create-smart-context";
 
+const [Provider, useTemplate] = createSmartContext<templateCtxType>()
 
 const TemplateProvider = ({ children }: { children: ReactNode }) => {
     const [templates, setTemplates] = useState<TEMPS>([])
@@ -56,8 +57,9 @@ const TemplateProvider = ({ children }: { children: ReactNode }) => {
     }
 
     return (
-        <TemplateContext.Provider value={values}>{children}</TemplateContext.Provider>
+        <Provider value={values}>{children}</Provider>
     )
 }
 
 export default TemplateProvider;
+export { useTemplate }

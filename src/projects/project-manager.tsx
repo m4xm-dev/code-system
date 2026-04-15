@@ -1,5 +1,5 @@
 //* in-process
-import useProject from './project-ctx/use-project';
+import { useProject } from './project-ctx/project-provider';
 import selectProject from '../utils/select-project';
 import NewBtn from '../components/new-btn';
 import List from '../components/list';
@@ -31,7 +31,7 @@ function ProjectManager() {
 
     return (
         <div className="space-y-4">
-            <NewBtn text='Nuevo proyecto' func={newProj} />
+            <NewBtn text='New Project' onOpen={newProj} />
 
             <div className="space-y-3">
                 <List list={projects} text='No hay proyectos' Icon={FolderOpen} >

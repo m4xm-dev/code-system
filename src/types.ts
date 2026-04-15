@@ -22,14 +22,24 @@ export type TEXTS = { title: string, sendButton: string}
 
 export type TASK = {
     id: string
-    project: string
     status: boolean
     text: string
 }
+
 export type TASKS = TASK[];
 
+
+export type TASK_LIST = {
+    id: string
+    name: string
+    tasks: TASKS
+}
+
+
+
 export type COMMAND = {
-    title: string 
-    code: string
+    id: string
+    command: string 
+    description: string
 }
 export type COMMANDS = COMMAND[]

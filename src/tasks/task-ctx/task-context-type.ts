@@ -1,12 +1,14 @@
 //* in-process
 
-import { TASK, TASKS } from "../../types";
+import { TASK_LIST } from "../../types";
 
 interface taskCtxType {
     loadStore: () => Promise<void>;
-    tasks: TASKS;
-    addTask: (t: TASK) => Promise<void>;
-    deleteTask: (id: string) => Promise<void>;
+    tasks: TASK_LIST[];
+    addTaskList: (tl: TASK_LIST) => Promise<void>;
+    deleteTaskList: (id: string) => Promise<void>;
+    addTask: (id: string) => Promise<void>
+    updateTaskText: (id: string, text: string) => Promise<void>;
     check: (id: string) => Promise<void>;
     uncheck: (id: string) => Promise<void>;
 }

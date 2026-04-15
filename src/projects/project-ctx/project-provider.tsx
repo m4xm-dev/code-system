@@ -5,6 +5,9 @@ import ProjectContext from "./project-context";
 import projectCtxType from "./project-context-type";
 import { PROJ, PROJS } from "../../types";
 import store from "../../utils/store";
+import { createSmartContext } from "../../utils/create-smart-context";
+
+const [Provider, useProject] = createSmartContext<projectCtxType>()
 
 const ProjectProvider = ({ children }: { children: ReactNode }) => {
     const [projects, setProjects] = useState<PROJS>([])
@@ -43,8 +46,9 @@ const ProjectProvider = ({ children }: { children: ReactNode }) => {
         deleteProject,
     }
     return (
-        <ProjectContext.Provider value={values}>{children}</ProjectContext.Provider>
+        <Provider value={values}>{children}</Provider>
     )
 }
 
 export default ProjectProvider;
+export { useProject }
